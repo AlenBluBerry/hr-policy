@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: policymind-api
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: policymind-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: QDRANT_PATH
+        value: /var/data/qdrant
+      - key: DOCUMENTS_DIR
+        value: /var/data/documents
+      - key: ENVIRONMENT
+        value: production
+      - key: API_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
